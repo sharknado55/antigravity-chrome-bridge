@@ -1,5 +1,7 @@
 # Antigravity Browser Bridge
 
+![Antigravity Browser Bridge preview](assets/preview.png)
+
 A custom Chrome MV3 extension + local Node.js MCP bridge that lets Antigravity control your real logged-in Chrome browser — inside an isolated **`Antigravity`** tab group with a Gemini-accent visual overlay (glowing gradient border, floating status banner with Stop button, and animated cursor with click ripple).
 
 ## Project Structure

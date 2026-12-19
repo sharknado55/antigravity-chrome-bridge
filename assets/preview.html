@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Antigravity — Antigravity Browser Bridge Preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 1600px;
+        height: 900px;
+        overflow: hidden;
+        background: #070812;
+        font-family: "Montserrat", "Segoe UI", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .canvas {
+        position: relative;
+        width: 1600px;
+        height: 900px;
+        overflow: hidden;
+        background:
+          radial-gradient(640px 560px at 84% 22%, rgba(155, 114, 203, 0.56), transparent 68%),
+          radial-gradient(720px 620px at 90% 88%, rgba(66, 133, 244, 0.52), transparent 66%),
+          radial-gradient(620px 500px at 14% 96%, rgba(110, 114, 245, 0.42), transparent 68%),
+          radial-gradient(480px 380px at 8% 12%, rgba(217, 101, 112, 0.22), transparent 70%),
+          linear-gradient(135deg, #0b0d1b 0%, #070812 52%, #110d24 100%);
+        padding: 72px 88px 66px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .dots {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(180, 194, 255, 0.22) 1.6px, transparent 1.6px);
+        background-size: 16px 16px;
+        -webkit-mask-image: radial-gradient(
+          ellipse 72% 72% at 50% 48%,
+          transparent 34%,
+          rgba(0, 0, 0, 0.65) 75%,
+          #000 100%
+        );
+        mask-image: radial-gradient(
+          ellipse 72% 72% at 50% 48%,
+          transparent 34%,
+          rgba(0, 0, 0, 0.65) 75%,
+          #000 100%
+        );
+        pointer-events: none;
+      }
+
+      .top-row {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+
+      .copy-col {
+        max-width: 1020px;
+      }
+
+      .title {
+        font-size: 132px;
+        font-weight: 900;
+        line-height: 0.98;
+        letter-spacing: -0.04em;
+        color: #F5F7FF;
+      }
+
+      .subtitle {
+        margin-top: 22px;
+        font-size: 74px;
+        font-weight: 300;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        color: rgba(245, 247, 255, 0.94);
+      }
+
+      .highlights {
+        margin-top: 66px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .pill-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: nowrap;
+      }
+
+      .highlights-label {
+        font-size: 31px;
+        font-weight: 700;
+        color: #F5F7FF;
+        letter-spacing: -0.015em;
+        margin-right: 4px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 15px 28px;
+        border-radius: 999px;
+        background: #ffffff;
+        color: #0E1117;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+        white-space: nowrap;
+      }
+
+      .pill-plus {
+        width: 58px;
+        height: 58px;
+        padding: 0;
+        font-size: 30px;
+        font-weight: 700;
+      }
+
+      .badge-wrap {
+        width: 360px;
+        height: 360px;
+        margin-top: -10px;
+        margin-right: -8px;
+        flex-shrink: 0;
+        filter: drop-shadow(0 24px 48px rgba(66, 133, 244, 0.3));
+      }
+
+      .bottom-row {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+
+      .repo-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 18px;
+        padding: 12px 30px 12px 14px;
+        border-radius: 999px;
+        background: #ffffff;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      }
+
+      .repo-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background: #0E1117;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      }
+
+      .repo-url {
+        font-size: 25px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        background: linear-gradient(135deg, #4285F4 0%, #6E72F5 45%, #9B72CB 78%, #D96570 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        white-space: nowrap;
+      }
+
+      .right-cta {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 18px;
+      }
+
+      .version {
+        font-size: 164px;
+        font-weight: 900;
+        line-height: 0.86;
+        letter-spacing: -0.045em;
+        background: linear-gradient(135deg, #b8d0ff 0%, #c8b6ff 55%, #f0b6c6 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .cta-line {
+        font-size: 32px;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        color: #F5F7FF;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="canvas">
+      <div class="dots"></div>
+
+      <section class="top-row">
+        <div class="copy-col">
+          <h1 class="title">Antigravity</h1>
+          <p class="subtitle">Browser Bridge</p>
+
+          <div class="highlights">
+            <div class="pill-row">
+              <span class="highlights-label">Highlights:</span>
+              <span class="pill">Isolated Tab Group</span>
+              <span class="pill">Animated Cursor</span>
+            </div>
+            <div class="pill-row">
+              <span class="pill">15 MCP Tools</span>
+              <span class="pill">Screenshot &amp; DOM</span>
+              <span class="pill pill-plus">+</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="badge-wrap" aria-hidden="true">
+          <svg width="360" height="360" viewBox="0 0 360 360" fill="none">
+            <defs>
+              <linearGradient id="scallop-grad" x1="0" y1="0" x2="360" y2="360" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#BCD4FF" />
+                <stop offset="52%" stop-color="#CDBAFF" />
+                <stop offset="100%" stop-color="#F2B8C6" />
+              </linearGradient>
+              <linearGradient id="sparkle-hero" x1="108" y1="108" x2="252" y2="252" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#4285F4" />
+                <stop offset="48%" stop-color="#9B72CB" />
+                <stop offset="100%" stop-color="#D96570" />
+              </linearGradient>
+            </defs>
+            <path d="M354.00,180.00 L353.14,186.05 L350.65,191.93 L346.77,197.53 L341.87,202.75 L336.43,207.58 L331.05,212.11 L326.45,216.51 L325.08,221.60 L326.87,227.72 L329.27,234.33 L331.55,241.23 L333.19,248.20 L333.76,254.99 L332.97,261.34 L330.69,267.00 L326.92,271.81 L321.82,275.66 L315.66,278.56 L308.81,280.63 L301.68,282.10 L294.76,283.33 L288.57,284.84 L284.84,288.57 L283.33,294.76 L282.10,301.68 L280.63,308.81 L278.56,315.66 L275.66,321.82 L271.81,326.92 L267.00,330.69 L261.34,332.97 L254.99,333.76 L248.20,333.19 L241.23,331.55 L234.33,329.27 L227.72,326.87 L221.60,325.08 L216.51,326.45 L212.11,331.05 L207.58,336.43 L202.75,341.87 L197.53,346.77 L191.93,350.65 L186.05,353.14 L180.00,354.00 L173.95,353.14 L168.07,350.65 L162.47,346.77 L157.25,341.87 L152.42,336.43 L147.89,331.05 L143.49,326.45 L138.40,325.08 L132.28,326.87 L125.67,329.27 L118.77,331.55 L111.80,333.19 L105.01,333.76 L98.66,332.97 L93.00,330.69 L88.19,326.92 L84.34,321.82 L81.44,315.66 L79.37,308.81 L77.90,301.68 L76.67,294.76 L75.16,288.57 L71.43,284.84 L65.24,283.33 L58.32,282.10 L51.19,280.63 L44.34,278.56 L38.18,275.66 L33.08,271.81 L29.31,267.00 L27.03,261.34 L26.24,254.99 L26.81,248.20 L28.45,241.23 L30.73,234.33 L33.13,227.72 L34.92,221.60 L33.55,216.51 L28.95,212.11 L23.57,207.58 L18.13,202.75 L13.23,197.53 L9.35,191.93 L6.86,186.05 L6.00,180.00 L6.86,173.95 L9.35,168.07 L13.23,162.47 L18.13,157.25 L23.57,152.42 L28.95,147.89 L33.55,143.49 L34.92,138.40 L33.13,132.28 L30.73,125.67 L28.45,118.77 L26.81,111.80 L26.24,105.01 L27.03,98.66 L29.31,93.00 L33.08,88.19 L38.18,84.34 L44.34,81.44 L51.19,79.37 L58.32,77.90 L65.24,76.67 L71.43,75.16 L75.16,71.43 L76.67,65.24 L77.90,58.32 L79.37,51.19 L81.44,44.34 L84.34,38.18 L88.19,33.08 L93.00,29.31 L98.66,27.03 L105.01,26.24 L111.80,26.81 L118.77,28.45 L125.67,30.73 L132.28,33.13 L138.40,34.92 L143.49,33.55 L147.89,28.95 L152.42,23.57 L157.25,18.13 L162.47,13.23 L168.07,9.35 L173.95,6.86 L180.00,6.00 L186.05,6.86 L191.93,9.35 L197.53,13.23 L202.75,18.13 L207.58,23.57 L212.11,28.95 L216.51,33.55 L221.60,34.92 L227.72,33.13 L234.33,30.73 L241.23,28.45 L248.20,26.81 L254.99,26.24 L261.34,27.03 L267.00,29.31 L271.81,33.08 L275.66,38.18 L278.56,44.34 L280.63,51.19 L282.10,58.32 L283.33,65.24 L284.84,71.43 L288.57,75.16 L294.76,76.67 L301.68,77.90 L308.81,79.37 L315.66,81.44 L321.82,84.34 L326.92,88.19 L330.69,93.00 L332.97,98.66 L333.76,105.01 L333.19,111.80 L331.55,118.77 L329.27,125.67 L326.87,132.28 L325.08,138.40 L326.45,143.49 L331.05,147.89 L336.43,152.42 L341.87,157.25 L346.77,162.47 L350.65,168.07 L353.14,173.95 L354.00,180.00 Z" fill="url(#scallop-grad)" />
+            <rect x="86" y="86" width="188" height="188" rx="44" fill="#0E1117" />
+            <path
+              d="M180 108C186 150 210 174 252 180C210 186 186 210 180 252C174 210 150 186 108 180C150 174 174 150 180 108Z"
+              fill="url(#sparkle-hero)"
+            />
+          </svg>
+        </div>
+      </section>
+
+      <section class="bottom-row">
+        <div class="repo-pill">
+          <span class="repo-icon" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+              <defs>
+                <linearGradient id="sparkle-mini" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#4285F4" />
+                  <stop offset="50%" stop-color="#9B72CB" />
+                  <stop offset="100%" stop-color="#D96570" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M12 2C12.7 7.6 16.4 11.3 22 12C16.4 12.7 12.7 16.4 12 22C11.3 16.4 7.6 12.7 2 12C7.6 11.3 11.3 7.6 12 2Z"
+                fill="url(#sparkle-mini)"
+              />
+            </svg>
+          </span>
+          <span class="repo-url">github.com/sharknado55/antigravity-chrome-bridge</span>
+        </div>
+
+        <div class="right-cta">
+          <div class="version">v1.0</div>
+          <div class="cta-line">Get the extension on GitHub <span aria-hidden="true">&#8594;</span></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
