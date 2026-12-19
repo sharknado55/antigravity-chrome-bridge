@@ -33,7 +33,7 @@ const html = `<!doctype html>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -103,26 +103,26 @@ const html = `<!doctype html>
       }
 
       .title {
-        font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
-        font-size: 142px;
-        font-weight: 800;
-        line-height: 0.96;
-        letter-spacing: -0.035em;
+        font-family: "Unbounded", "Plus Jakarta Sans", sans-serif;
+        font-size: 104px;
+        font-weight: 900;
+        line-height: 1.02;
+        letter-spacing: -0.04em;
         color: ${theme.textPrimary};
       }
 
       .subtitle {
-        font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
-        margin-top: 18px;
-        font-size: 78px;
+        font-family: "Unbounded", "Plus Jakarta Sans", sans-serif;
+        margin-top: 22px;
+        font-size: 54px;
         font-weight: 300;
-        line-height: 1.05;
-        letter-spacing: -0.015em;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
         color: rgba(245, 247, 255, 0.94);
       }
 
       .highlights {
-        margin-top: 66px;
+        margin-top: 70px;
         display: flex;
         flex-direction: column;
         gap: 18px;
@@ -136,8 +136,9 @@ const html = `<!doctype html>
       }
 
       .highlights-label {
-        font-size: 31px;
-        font-weight: 700;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 32px;
+        font-weight: 800;
         color: ${theme.textPrimary};
         letter-spacing: -0.015em;
         margin-right: 4px;
@@ -147,23 +148,25 @@ const html = `<!doctype html>
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        padding: 15px 28px;
+        padding: 11px 22px;
         border-radius: 999px;
         background: #ffffff;
         color: ${theme.surface};
-        font-size: 24px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 27px;
         font-weight: 700;
+        line-height: 1.15;
         letter-spacing: -0.015em;
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
         white-space: nowrap;
       }
 
       .pill-plus {
-        width: 58px;
-        height: 58px;
+        width: 54px;
+        height: 54px;
         padding: 0;
-        font-size: 30px;
-        font-weight: 700;
+        font-size: 32px;
+        font-weight: 800;
       }
 
       .badge-wrap {
@@ -225,10 +228,10 @@ const html = `<!doctype html>
       }
 
       .version {
-        font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
-        font-size: 174px;
+        font-family: "Unbounded", "Plus Jakarta Sans", sans-serif;
+        font-size: 138px;
         font-weight: 800;
-        line-height: 0.84;
+        line-height: 0.9;
         letter-spacing: -0.04em;
         background: linear-gradient(135deg, #b8d0ff 0%, #c8b6ff 55%, #f0b6c6 100%);
         -webkit-background-clip: text;
@@ -237,10 +240,10 @@ const html = `<!doctype html>
       }
 
       .cta-line {
-        font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
-        font-size: 34px;
+        font-family: "Unbounded", "Plus Jakarta Sans", sans-serif;
+        font-size: 25px;
         font-weight: 500;
-        letter-spacing: -0.01em;
+        letter-spacing: -0.015em;
         color: ${theme.textPrimary};
         display: inline-flex;
         align-items: center;
