@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Antigravity Browser Bridge</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="header">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <defs>
+                <linearGradient id="popup-sparkle" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="var(--ag-blue)" />
+                  <stop offset="50%" stop-color="var(--ag-violet)" />
+                  <stop offset="100%" stop-color="var(--ag-rose)" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M12 2C12.7 7.6 16.4 11.3 22 12C16.4 12.7 12.7 16.4 12 22C11.3 16.4 7.6 12.7 2 12C7.6 11.3 11.3 7.6 12 2Z"
+                fill="url(#popup-sparkle)"
+              />
+            </svg>
+          </span>
+          <div>
+            <h1 id="brand-name">Antigravity</h1>
+            <p class="subtitle">Browser Bridge</p>
+          </div>
+        </div>
+        <span id="status-pill" class="status-pill" data-status="disconnected">
+          <span class="dot"></span>
+          <span id="status-label">Offline</span>
+        </span>
+      </header>
+
+      <p id="error-banner" class="error-banner" hidden></p>
+
+      <section class="actions">
+        <button id="btn-open-group" class="btn btn-primary" type="button">
+          Open Antigravity Tab
+        </button>
+        <div class="btn-row">
+          <button id="btn-attach-tab" class="btn btn-secondary" type="button">
+            Add Current Tab
+          </button>
+          <button id="btn-stop" class="btn btn-danger" type="button">
+            Stop
+          </button>
+        </div>
+      </section>
+
+      <section class="settings">
+        <div class="settings-header">
+          <span>Connection</span>
+          <span id="group-meta" class="meta">No active group</span>
+        </div>
+
+        <label class="field">
+          <span>Port</span>
+          <input id="input-port" type="number" min="1" max="65535" inputmode="numeric" />
+        </label>
+
+        <label class="field">
+          <span>Pairing token</span>
+          <input
+            id="input-token"
+            type="password"
+            placeholder="Paste token from ~/.antigravity-chrome-bridge/token"
+            autocomplete="off"
+          />
+        </label>
+
+        <div class="btn-row">
+          <button id="btn-save" class="btn btn-secondary" type="button">Save &amp; Connect</button>
+          <button id="btn-toggle-enabled" class="btn btn-ghost" type="button">Disable</button>
+        </div>
+      </section>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

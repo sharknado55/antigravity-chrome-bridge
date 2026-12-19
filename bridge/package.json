@@ -1,0 +1,18 @@
+{
+  "name": "antigravity-chrome-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local MCP stdio server and WebSocket bridge for the Antigravity Browser Bridge Chrome extension.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "print-token": "node -e \"import('./lib/token.js').then(m => import('node:fs').then(fs => { const t = JSON.parse(fs.readFileSync('../extension/tokens.json','utf8')); console.log(m.loadOrCreateToken(t.bridge.tokenFile).token); }))\"",
+    "smoke": "node test/smoke.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "ws": "^8.18.0",
+    "zod": "^3.24.0"
+  }
+}
