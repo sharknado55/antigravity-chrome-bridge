@@ -58,91 +58,34 @@ const html = `<!doctype html>
         width: 1600px;
         height: 900px;
         overflow: hidden;
-        background: linear-gradient(135deg, #0b0d1f 0%, #070914 48%, #0e0c22 100%);
+        background:
+          radial-gradient(640px 560px at 84% 22%, rgba(155, 114, 203, 0.56), transparent 68%),
+          radial-gradient(720px 620px at 90% 88%, rgba(66, 133, 244, 0.52), transparent 66%),
+          radial-gradient(620px 500px at 14% 96%, rgba(110, 114, 245, 0.42), transparent 68%),
+          radial-gradient(480px 380px at 8% 12%, rgba(217, 101, 112, 0.22), transparent 70%),
+          linear-gradient(135deg, #0b0d1b 0%, #070812 52%, #110d24 100%);
         padding: 70px 84px 66px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
       }
 
-      .bg-mesh {
-        position: absolute;
-        inset: -120px;
-        pointer-events: none;
-        filter: blur(120px);
-        opacity: 0.92;
-      }
-
-      .orb {
-        position: absolute;
-        border-radius: 50%;
-      }
-
-      .orb-1 {
-        width: 820px;
-        height: 760px;
-        top: -120px;
-        right: -40px;
-        background: radial-gradient(circle, rgba(155, 114, 203, 0.62) 0%, rgba(110, 114, 245, 0.28) 55%, transparent 78%);
-      }
-
-      .orb-2 {
-        width: 900px;
-        height: 780px;
-        bottom: -240px;
-        right: -120px;
-        background: radial-gradient(circle, rgba(66, 133, 244, 0.56) 0%, rgba(110, 114, 245, 0.24) 52%, transparent 78%);
-      }
-
-      .orb-3 {
-        width: 860px;
-        height: 720px;
-        bottom: -260px;
-        left: -120px;
-        background: radial-gradient(circle, rgba(110, 114, 245, 0.44) 0%, rgba(66, 133, 244, 0.18) 56%, transparent 78%);
-      }
-
-      .orb-4 {
-        width: 720px;
-        height: 620px;
-        top: -200px;
-        left: -160px;
-        background: radial-gradient(circle, rgba(217, 101, 112, 0.28) 0%, rgba(155, 114, 203, 0.16) 52%, transparent 76%);
-      }
-
-      .orb-5 {
-        width: 680px;
-        height: 520px;
-        top: 260px;
-        left: 380px;
-        background: radial-gradient(circle, rgba(66, 133, 244, 0.12) 0%, rgba(155, 114, 203, 0.08) 55%, transparent 78%);
-      }
-
-      .grain {
-        position: absolute;
-        inset: 0;
-        opacity: 0.04;
-        mix-blend-mode: screen;
-        pointer-events: none;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-      }
-
       .dots {
         position: absolute;
         inset: 0;
-        background-image: radial-gradient(rgba(190, 204, 255, 0.2) 1.45px, transparent 1.45px);
+        background-image: radial-gradient(rgba(180, 194, 255, 0.22) 1.6px, transparent 1.6px);
         background-size: 16px 16px;
         -webkit-mask-image: radial-gradient(
-          ellipse 88% 88% at 50% 48%,
-          transparent 24%,
-          rgba(0, 0, 0, 0.35) 62%,
-          rgba(0, 0, 0, 0.85) 100%
+          ellipse 72% 72% at 50% 48%,
+          transparent 34%,
+          rgba(0, 0, 0, 0.65) 75%,
+          #000 100%
         );
         mask-image: radial-gradient(
-          ellipse 88% 88% at 50% 48%,
-          transparent 24%,
-          rgba(0, 0, 0, 0.35) 62%,
-          rgba(0, 0, 0, 0.85) 100%
+          ellipse 72% 72% at 50% 48%,
+          transparent 34%,
+          rgba(0, 0, 0, 0.65) 75%,
+          #000 100%
         );
         pointer-events: none;
       }
@@ -316,15 +259,7 @@ const html = `<!doctype html>
   </head>
   <body>
     <main class="canvas">
-      <div class="bg-mesh" aria-hidden="true">
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-        <div class="orb orb-3"></div>
-        <div class="orb orb-4"></div>
-        <div class="orb orb-5"></div>
-      </div>
-      <div class="dots" aria-hidden="true"></div>
-      <div class="grain" aria-hidden="true"></div>
+      <div class="dots"></div>
 
       <section class="top-row">
         <div class="copy-col">
