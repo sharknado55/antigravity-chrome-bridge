@@ -33,7 +33,7 @@ const html = `<!doctype html>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -49,7 +49,7 @@ const html = `<!doctype html>
         height: 900px;
         overflow: hidden;
         background: #070812;
-        font-family: "Montserrat", "Segoe UI", system-ui, sans-serif;
+        font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
         -webkit-font-smoothing: antialiased;
       }
 
@@ -103,19 +103,21 @@ const html = `<!doctype html>
       }
 
       .title {
-        font-size: 132px;
-        font-weight: 900;
-        line-height: 0.98;
-        letter-spacing: -0.04em;
+        font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+        font-size: 142px;
+        font-weight: 800;
+        line-height: 0.96;
+        letter-spacing: -0.035em;
         color: ${theme.textPrimary};
       }
 
       .subtitle {
-        margin-top: 22px;
-        font-size: 74px;
+        font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+        margin-top: 18px;
+        font-size: 78px;
         font-weight: 300;
         line-height: 1.05;
-        letter-spacing: -0.02em;
+        letter-spacing: -0.015em;
         color: rgba(245, 247, 255, 0.94);
       }
 
@@ -184,8 +186,8 @@ const html = `<!doctype html>
       .repo-pill {
         display: inline-flex;
         align-items: center;
-        gap: 18px;
-        padding: 12px 30px 12px 14px;
+        gap: 16px;
+        padding: 10px 30px 10px 10px;
         border-radius: 999px;
         background: #ffffff;
         box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
@@ -194,18 +196,20 @@ const html = `<!doctype html>
       .repo-icon {
         width: 56px;
         height: 56px;
-        border-radius: 16px;
+        border-radius: 50%;
         background: ${theme.surface};
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        flex-shrink: 0;
         box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
       }
 
       .repo-url {
-        font-size: 25px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 24px;
         font-weight: 700;
-        letter-spacing: -0.02em;
+        letter-spacing: -0.015em;
         background: ${theme.gradient};
         -webkit-background-clip: text;
         background-clip: text;
@@ -217,14 +221,15 @@ const html = `<!doctype html>
         display: flex;
         flex-direction: column;
         align-items: flex-end;
-        gap: 18px;
+        gap: 16px;
       }
 
       .version {
-        font-size: 164px;
-        font-weight: 900;
-        line-height: 0.86;
-        letter-spacing: -0.045em;
+        font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+        font-size: 174px;
+        font-weight: 800;
+        line-height: 0.84;
+        letter-spacing: -0.04em;
         background: linear-gradient(135deg, #b8d0ff 0%, #c8b6ff 55%, #f0b6c6 100%);
         -webkit-background-clip: text;
         background-clip: text;
@@ -232,9 +237,10 @@ const html = `<!doctype html>
       }
 
       .cta-line {
-        font-size: 32px;
-        font-weight: 600;
-        letter-spacing: -0.015em;
+        font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+        font-size: 34px;
+        font-weight: 500;
+        letter-spacing: -0.01em;
         color: ${theme.textPrimary};
         display: inline-flex;
         align-items: center;
