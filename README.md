@@ -18,13 +18,14 @@ A custom Chrome MV3 extension + local Node.js MCP bridge that lets Antigravity c
 ## Setup
 
 ### 1. Install bridge dependencies
-```powershell
-cd C:\Users\LAPVY\.gemini\antigravity\scratch\antigravity-chrome-bridge\bridge
+```bash
+git clone https://github.com/sharknado55/antigravity-chrome-bridge.git
+cd antigravity-chrome-bridge/bridge
 npm install
 ```
 
 ### 2. Add the MCP server to Antigravity
-Add this entry to `~/.gemini/config/mcp_config.json` (or via Antigravity's MCP Servers settings):
+Add this entry to `~/.gemini/config/mcp_config.json` (or via Antigravity's MCP Servers settings), replacing `<path-to-repo>` with where you cloned it:
 
 ```json
 {
@@ -32,7 +33,7 @@ Add this entry to `~/.gemini/config/mcp_config.json` (or via Antigravity's MCP S
     "antigravity-chrome": {
       "command": "node",
       "args": [
-        "C:/Users/LAPVY/.gemini/antigravity/scratch/antigravity-chrome-bridge/bridge/index.js"
+        "<path-to-repo>/bridge/index.js"
       ]
     }
   }
@@ -42,16 +43,17 @@ Add this entry to `~/.gemini/config/mcp_config.json` (or via Antigravity's MCP S
 Restart or refresh MCP servers in Antigravity so the bridge starts and generates your pairing token.
 
 ### 3. Get your pairing token
-```powershell
-cd C:\Users\LAPVY\.gemini\antigravity\scratch\antigravity-chrome-bridge\bridge
+```bash
+cd <path-to-repo>/bridge
 npm run print-token
 ```
 
 ### 4. Load the extension in Chrome
+Download `antigravity-browser-bridge-extension.zip` from the [latest release](https://github.com/sharknado55/antigravity-chrome-bridge/releases/latest) (and unzip it), or use the `extension/` folder from your clone:
+
 1. Open `chrome://extensions`.
 2. Enable **Developer mode** (top right).
-3. Click **Load unpacked** and select:
-   `C:\Users\LAPVY\.gemini\antigravity\scratch\antigravity-chrome-bridge\extension`
+3. Click **Load unpacked** and select the `extension/` folder.
 4. Click the **Antigravity Browser Bridge** icon in Chrome's toolbar.
 5. Paste the pairing token and click **Save & Connect**.
 
@@ -73,7 +75,11 @@ npm run print-token
 
 ## Verify
 
-```powershell
-cd C:\Users\LAPVY\.gemini\antigravity\scratch\antigravity-chrome-bridge\bridge
+```bash
+cd <path-to-repo>/bridge
 npm run smoke
 ```
+
+## License
+
+[MIT](LICENSE)
